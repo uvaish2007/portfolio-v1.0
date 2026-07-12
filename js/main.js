@@ -175,46 +175,9 @@
   document.addEventListener("DOMContentLoaded", function () {
 
     app.init();
-
-    setTimeout(function () {
-      var ls = document.getElementById("loading-screen");
-      if (ls) ls.classList.add("hidden");
-      $("body").addClass("show-edge-el");
-
-      setTimeout(function () {
-        $("#main-slides").addClass("fadeInRight");
-        $("#main-content").addClass("fadeInBottom");
-
-        setTimeout(function () {
-          $("body").addClass("show-phase-3");
-          setTimeout(function () {
-            var sig = document.getElementById("hero-sig");
-            if (sig && window.Vivus) {
-              sig.classList.remove("hidden");
-              new Vivus("hero-sig", { type: "oneByOne", start: "autostart", duration: 70 });
-            }
-          }, 480);
-        }, 220);
-      }, 240);
-    }, 1950); // hold for the preloader's word-reel + counter, then curtain-wipe
-
-    // in case a timer/library stalls, don't leave the hero hidden
-    setTimeout(function () {
-      var ls = document.getElementById("loading-screen");
-      if (ls && !ls.classList.contains("hidden")) { ls.classList.add("hidden"); }
-      $("body").addClass("show-edge-el");
-      $("#main-slides").addClass("fadeInRight");
-      $("#main-content").addClass("fadeInBottom");
-    }, 2600);
-
-    // longer timeout for slow connections / blocked CDN requests
-    setTimeout(function () {
-      var ls = document.getElementById("loading-screen");
-      if (ls && !ls.classList.contains("hidden")) {
-        ls.classList.add("hidden");
-        document.body.classList.add("show-edge-el");
-      }
-    }, 8000);
+    // page reveal (hiding the loader, fadeInRight/fadeInBottom, the Vivus signature
+    // draw) is driven by the readiness-gated script inline near #loading-screen —
+    // it waits for fonts, window load and core libraries instead of a fixed timer.
 
     // AOS + Rellax: desktop gets parallax, both get reveals
     var isLowPerf = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||

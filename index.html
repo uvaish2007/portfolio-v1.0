@@ -13,6 +13,11 @@
     content="AI agents, responsive web and data dashboards. Second-year B.Tech (AI &amp; Data Science)." />
   <meta property="og:type" content="website" />
 
+  <!-- favicon -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="images/favicon.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
   <!-- fonts: Permanent Marker (display accent) + Source Code Pro (mono labels); Metropolis is self-hosted -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -94,25 +99,91 @@
   <div id="cursor" class="hide-m hidden"><span id="cursor-label"></span></div>
   <div id="cursor-trail" aria-hidden="true"></div>
 
-  <!-- Inline fallback: hide preloader if scripts fail to run -->
+  <!-- Loader: reveals the page once fonts, the window load event, and core
+       libraries are all confirmed ready — not on a fixed timer. Falls back to
+       a hard cap so a slow/blocked resource never traps the visitor. -->
   <script>
     (function () {
       try {
-        var hideFallback = function () {
-          var ls = document.getElementById('loading-screen');
-          if (!ls) return;
-          if (!ls.classList.contains('hidden')) {
-            console.warn('Preloader fallback: hiding loading-screen');
-            ls.classList.add('hidden');
-            document.body.classList.add('show-edge-el');
-          }
-        };
-        // If DOM ready, schedule quickly; otherwise run on DOMContentLoaded
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
-          setTimeout(hideFallback, 100);
-        } else {
-          document.addEventListener('DOMContentLoaded', function () { setTimeout(hideFallback, 100); });
+        var ls = document.getElementById('loading-screen');
+        var num = document.getElementById('load-num');
+        var bar = document.querySelector('#loading-screen .loader-bar');
+        var fill = document.querySelector('#loading-screen .ld-name-fill');
+        var t0 = performance.now();
+        var MIN_MS = 1300;   // keep the loader up at least this long, so it never just flashes
+        var MAX_MS = 8000;   // never block the page longer than this
+        var revealed = false;
+
+        function paint(v) {
+          if (num) num.textContent = Math.round(v);
+          if (bar) bar.style.width = v + '%';
+          if (fill) fill.style.setProperty('--p', v + '%');
         }
+
+        function reveal() {
+          if (revealed) return;
+          revealed = true;
+          paint(100);
+          setTimeout(function () {
+            if (ls) ls.classList.add('hidden');
+            document.body.classList.add('show-edge-el');
+
+            setTimeout(function () {
+              var slides = document.getElementById('main-slides');
+              var content = document.getElementById('main-content');
+              if (slides) slides.classList.add('fadeInRight');
+              if (content) content.classList.add('fadeInBottom');
+
+              setTimeout(function () {
+                document.body.classList.add('show-phase-3');
+                setTimeout(function () {
+                  var sig = document.getElementById('hero-sig');
+                  if (sig && window.Vivus) {
+                    sig.classList.remove('hidden');
+                    new window.Vivus('hero-sig', { type: 'oneByOne', start: 'autostart', duration: 70 });
+                  }
+                }, 480);
+              }, 220);
+            }, 240);
+          }, 150);
+        }
+
+        var fontsReady = false, windowLoaded = (document.readyState === 'complete'), libsReady = false;
+
+        function checkReady() {
+          if (!(fontsReady && windowLoaded && libsReady)) return;
+          var elapsed = performance.now() - t0;
+          if (elapsed >= MIN_MS) reveal();
+          else setTimeout(reveal, MIN_MS - elapsed);
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { fontsReady = true; checkReady(); },
+            function () { fontsReady = true; checkReady(); });
+        } else { fontsReady = true; }
+
+        if (windowLoaded) { checkReady(); }
+        else { window.addEventListener('load', function () { windowLoaded = true; checkReady(); }); }
+
+        // core libraries the page's interactivity depends on
+        (function pollLibs() {
+          if (window.jQuery && window.AOS) { libsReady = true; checkReady(); return; }
+          if (performance.now() - t0 > MAX_MS) { libsReady = true; checkReady(); return; }
+          setTimeout(pollLibs, 80);
+        })();
+
+        // visible counter creeps toward ~92% while we wait on the real signals above
+        (function tick() {
+          if (revealed) return;
+          var approx = Math.min(92, ((performance.now() - t0) / 1600) * 92);
+          paint(approx);
+          requestAnimationFrame(tick);
+        })();
+
+        checkReady();
+
+        // hard cap — never leave the visitor stuck behind the loader
+        setTimeout(function () { if (!revealed) { console.warn('Loader: forcing reveal after timeout'); reveal(); } }, MAX_MS);
       } catch (e) {/* noop */ }
     })();
   </script>

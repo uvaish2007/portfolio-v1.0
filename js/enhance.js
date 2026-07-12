@@ -496,41 +496,6 @@
   }
 
   /* ===================================================================
-     10. PRELOADER — live 0→100 counter (drives the bar + number)
-     =================================================================== */
-  function initPreloader() {
-    var num = document.getElementById("load-num");
-    var bar = document.querySelector("#loading-screen .loader-bar");
-    var fill = document.querySelector("#loading-screen .ld-name-fill");
-    if (!num) return;
-    var hideScheduled = false;
-    function scheduleHide() {
-      if (hideScheduled) return; hideScheduled = true;
-      var ls = document.getElementById("loading-screen");
-      setTimeout(function () {
-        if (ls) ls.classList.add("hidden");
-        try { document.body.classList.add("show-edge-el"); } catch (e) {}
-      }, 120);
-    }
-    function paint(v) {
-      num.textContent = v;
-      if (bar) bar.style.width = v + "%";
-      if (fill) fill.style.setProperty("--p", v + "%");   // name fills in sync
-      if (v >= 100) scheduleHide();
-    }
-    if (LOW_POWER) { paint(100); return; }
-    var start = null, dur = 1850;
-    (function tick(now) {
-      if (start === null) start = now;
-      var p = Math.min((now - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 2.2);
-      paint(Math.round(eased * 100));
-      if (p < 1) requestAnimationFrame(tick);
-      else { paint(100); }
-    })(performance.now());
-  }
-
-  /* ===================================================================
      11. LENIS — buttery smooth scroll (desktop, motion-on only)
      =================================================================== */
   function initLenis() {
@@ -652,7 +617,6 @@
   function boot() {
     var chars = splitHeadline();
     revealHeadline();          // CSS-driven, robust
-    initPreloader();
     initLenis();
     initGSAP(chars);
     initWebGL();
