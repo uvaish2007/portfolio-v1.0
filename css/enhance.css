@@ -1,0 +1,660 @@
+/* =====================================================================
+   enhance.css — HIGH-END MOTION LAYER  ·  Mohamed Uvaish V
+   Additive only. Loads AFTER style.css. Nothing here is required for the
+   base site to work; every effect degrades gracefully (no-JS / reduced
+   motion). Powers: Three.js hero 3D, GSAP scroll reveals, magnetic UI,
+   3D tilt cards, scroll progress, film grain, aurora glow, FAB.
+   ===================================================================== */
+
+/* ---------- A. HERO PROFESSIONAL PROFILE CARD ---------- */
+.hero{isolation:isolate}
+.hero .shell{position:relative;z-index:2}
+
+/* ---- layered editorial composition ---- */
+.hero-figure{position:relative;width:100%;aspect-ratio:4/5;isolation:isolate}
+/* arch shape shared by the card + its echo */
+.hf-card,.hf-echo{border-radius:48% 48% 9% 9% / 36% 36% 5% 5%}
+
+/* decorative pink blob behind everything */
+.hf-blob{
+  position:absolute;z-index:0;width:86%;height:72%;top:-9%;right:-13%;border-radius:50%;
+  background:radial-gradient(circle,rgba(207,93,171,.5),transparent 62%);filter:blur(46px);
+  animation:orbFloatA 16s var(--ease-soft) infinite;pointer-events:none;
+}
+/* dotted grid texture, lower-left */
+.hf-grid{
+  position:absolute;z-index:0;left:-7%;bottom:2%;width:46%;height:46%;pointer-events:none;
+  background-image:radial-gradient(rgba(18,17,12,.28) 1.4px,transparent 1.5px);background-size:15px 15px;opacity:.5;
+  -webkit-mask-image:linear-gradient(135deg,#000,transparent 75%);mask-image:linear-gradient(135deg,#000,transparent 75%);
+}
+/* blurred colour echo of the portrait */
+.hf-echo{
+  position:absolute;z-index:1;width:92%;height:96%;left:11%;top:7%;object-fit:cover;object-position:center 16%;
+  filter:blur(24px) saturate(1.35);opacity:.55;transform:rotate(3deg);pointer-events:none;
+}
+
+/* main arch portrait */
+.hf-card{
+  position:absolute;z-index:2;inset:0;margin:0;overflow:hidden;background:var(--ink);
+  box-shadow:0 46px 80px -46px rgba(18,17,12,.55),inset 0 0 0 1px rgba(255,255,255,.06);
+  will-change:transform;transform-style:preserve-3d;
+}
+.hf-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%;
+  transform:scale(1.12);transition:transform 1.6s var(--ease);
+}
+body.show-edge-el .hf-img{transform:scale(1)}        /* ken-burns settle on load */
+.hero-figure:hover .hf-img{transform:scale(1.05)}
+.hf-grade{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(150deg,rgba(246,187,212,.3),transparent 44%),
+             linear-gradient(330deg,rgba(207,93,171,.24),transparent 48%)}
+.hf-grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hf-id{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:30px 26px 30px;
+  background:linear-gradient(to top,rgba(8,7,11,.94),rgba(8,7,11,.6) 48%,transparent 88%);
+  display:flex;flex-direction:column;gap:5px}
+.hf-role{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hf-name{font-weight:800;font-size:clamp(22px,2vw,31px);color:var(--paper);letter-spacing:-.015em;line-height:1.02}
+
+/* rotating seal sticker */
+.hf-seal{
+  position:absolute;right:-12px;top:4%;z-index:6;width:100px;height:100px;border-radius:50%;
+  background:rgba(12,11,16,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(246,187,212,.34);box-shadow:0 16px 34px -14px rgba(0,0,0,.7);
+  display:grid;place-items:center;will-change:transform;
+}
+.hf-seal > svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.hf-seal text{font-family:var(--font-mono);font-weight:600;font-size:10px;letter-spacing:.06em;fill:var(--pink)}
+.hf-seal-core{position:absolute;inset:0;display:grid;place-items:center;color:var(--paper)}
+
+/* floating glass info card */
+.hf-chip{
+  position:absolute;z-index:6;left:-22px;bottom:25%;display:flex;align-items:center;gap:12px;
+  padding:13px 17px;border-radius:16px;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 24px 48px -22px rgba(18,17,12,.45);border:1px solid rgba(18,17,12,.05);will-change:transform;
+}
+.hf-chip-dot{width:9px;height:9px;border-radius:50%;background:var(--pink-deep);box-shadow:0 0 0 0 rgba(207,93,171,.5);animation:livePulse 1.6s ease infinite;flex:none}
+.hf-chip-text{display:flex;flex-direction:column;gap:2px;line-height:1.1}
+.hf-chip-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-50)}
+.hf-chip-v{font-weight:700;font-size:13px;color:var(--ink);letter-spacing:-.01em}
+
+@media (max-width:1024px){
+  .hero-figure{max-width:430px;margin-inline:auto}
+}
+@media (max-width:480px){
+  .hf-seal{width:84px;height:84px;right:-6px}
+  .hf-chip{left:-8px;padding:11px 14px}
+}
+
+/* soft aurora orbs drifting behind the hero (clipped by hero overflow:hidden) */
+.hero::before,
+.hero::after{
+  content:"";position:absolute;z-index:0;border-radius:50%;
+  filter:blur(70px);opacity:.5;pointer-events:none;
+  mix-blend-mode:multiply;
+}
+.hero::before{
+  width:46vw;height:46vw;max-width:640px;max-height:640px;
+  top:-12%;right:-8%;
+  background:radial-gradient(circle at 30% 30%,rgba(207,93,171,.45),transparent 62%);
+  animation:orbFloatA 16s var(--ease-soft) infinite;
+}
+.hero::after{
+  width:40vw;height:40vw;max-width:560px;max-height:560px;
+  bottom:-14%;left:-6%;
+  background:radial-gradient(circle at 50% 50%,rgba(246,187,212,.5),transparent 60%);
+  animation:orbFloatB 20s var(--ease-soft) infinite;
+}
+@keyframes orbFloatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-32px,28px) scale(1.12)}}
+@keyframes orbFloatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-26px) scale(1.1)}}
+
+/* ---------- B. SCROLL PROGRESS BAR (top of page) ---------- */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:100%;z-index:1000;
+  transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--pink),var(--pink-deep),var(--red));
+  box-shadow:0 0 14px rgba(207,93,171,.6);
+  will-change:transform;
+}
+
+/* ---------- C. FILM GRAIN OVERLAY (subtle texture, premium feel) ---------- */
+#grain{
+  position:fixed;inset:-150%;z-index:9998;pointer-events:none;
+  opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift 1.1s steps(4) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}25%{transform:translate(-4%,2%)}
+  50%{transform:translate(3%,-3%)}75%{transform:translate(-2%,4%)}
+  100%{transform:translate(2%,-2%)}
+}
+
+/* ---------- D. GSAP REVEAL PRIMITIVES ----------
+   Initial hidden states are set in JS (gsap.set) ONLY when GSAP is present,
+   so with no-JS everything stays visible. These classes just mark targets. */
+.reveal-ready [data-anim]{will-change:transform,opacity}
+
+/* hero headline split chars + masked reveal.
+   NB: base style.css has `.hero-headline .t-hero span{display:block}` which
+   also hits our injected .char spans — these higher-specificity rules win so
+   chars stay inline (horizontal); only the 3 LINE spans stay block.
+   Reveal is a pure CSS transition (compositor-driven) so it can NEVER freeze
+   blank the way a JS-ticker animation can. */
+.hero-headline .t-hero .char{
+  display:inline-block;will-change:transform,opacity;
+}
+/* line spans become reveal masks once the headline is split */
+.t-hero.split-head > span{overflow:hidden;padding-bottom:.1em}
+.t-hero.split-head .char{
+  opacity:0;transform:translateY(110%) rotate(3deg);
+  transition:opacity .7s var(--ease),transform .9s var(--ease);
+}
+.t-hero.split-head.is-in .char{opacity:1;transform:none}
+
+/* ---------- E. MAGNETIC ELEMENTS ---------- */
+[data-magnetic]{will-change:transform}
+.magnetic-inner{display:inline-flex;will-change:transform}
+
+/* ---------- F. 3D TILT CARDS ----------
+   .tilt is applied (in JS) directly to .pc-inner and .impact-card. */
+.tilt{
+  transform-style:preserve-3d;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  will-change:transform;
+}
+/* lift inner content slightly toward viewer for parallax depth */
+.tilt [data-tilt-depth]{transform:translateZ(40px);transition:transform .5s var(--ease)}
+.tilt.is-tilting{transition:box-shadow .5s var(--ease)}     /* kill lag while moving */
+.tilt.is-tilting{box-shadow:0 56px 100px -50px rgba(18,17,12,.6)}
+
+/* moving sheen that follows the pointer across tilt cards */
+.tilt::after{
+  content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  border-radius:22px;opacity:0;transition:opacity .4s var(--ease);
+  background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),
+            rgba(255,255,255,.20),transparent 46%);
+}
+.tilt.is-tilting::after{opacity:1}
+
+/* ---------- G. ANIMATED GRADIENT ACCENT (headings) ---------- */
+.grad-accent{
+  background:linear-gradient(100deg,var(--pink-deep),var(--red),var(--pink-deep));
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:gradPan 6s linear infinite;
+}
+@keyframes gradPan{to{background-position:220% 0}}
+
+/* ---------- H. MARQUEE velocity skew hook ---------- */
+.marquee-track{will-change:transform}
+
+/* ---------- I. SCROLL-TO-TOP FAB ---------- */
+#to-top{
+  position:fixed;right:26px;bottom:26px;z-index:900;
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--paper);
+  box-shadow:0 16px 36px -14px rgba(18,17,12,.6);
+  opacity:0;transform:translateY(24px) scale(.6);pointer-events:none;
+  transition:opacity .45s var(--ease),transform .45s var(--ease),background .3s;
+}
+#to-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+#to-top:hover{background:var(--pink-deep)}
+#to-top svg{width:18px;height:18px}
+#to-top .ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(207,93,171,.35);
+  border-top-color:var(--pink-deep);
+  animation:spin 5s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- J. CURSOR TRAILING DOT (companion to #cursor) ---------- */
+#cursor-trail{
+  position:fixed;top:0;left:0;z-index:9998;width:7px;height:7px;border-radius:50%;
+  background:var(--pink-deep);pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%);transition:opacity .3s,background .3s;
+  mix-blend-mode:normal;
+}
+#cursor-trail.show{opacity:.85}
+#cursor-trail.on-dark{background:var(--pink)}
+@media (hover:none),(max-width:1024px){#cursor-trail{display:none!important}}
+
+/* ---------- K. SECTION ENTRANCE for stat numbers being counted ---------- */
+.counting{font-variant-numeric:tabular-nums}
+
+/* ---------- L. "scroll to explore" hint in hero ---------- */
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--ink-50);opacity:0;
+  transition:opacity .8s var(--ease) 1.4s;
+}
+body.show-edge-el .scroll-hint{opacity:1}
+.scroll-hint .mouse{
+  width:22px;height:34px;border-radius:14px;border:1.5px solid var(--ink-25);
+  position:relative;
+}
+.scroll-hint .mouse::after{
+  content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:3px;
+  background:var(--pink-deep);transform:translateX(-50%);
+  animation:wheel 1.6s var(--ease) infinite;
+}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+@media (max-width:1024px){.scroll-hint{display:none}}
+
+/* ---------- M. project/impact card hover glow border ---------- */
+.pc-inner,.impact-card{position:relative}
+.project-card .pc-inner,
+.impact-slide .impact-card{
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+
+/* ---------- N2. AURORA GLOW in the dark sections (depth, not flat black) ---------- */
+.about-block,.footer{position:relative;overflow:hidden}
+.about-block > .shell,.footer > .shell{position:relative;z-index:1}
+.about-block::before,.footer::before,.about-block::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+  filter:blur(90px);opacity:.20;
+}
+.about-block::before{
+  width:46vw;height:46vw;max-width:620px;max-height:620px;top:-18%;right:-8%;
+  background:radial-gradient(circle,rgba(207,93,171,.95),transparent 60%);
+  animation:orbFloatA 19s var(--ease-soft) infinite;
+}
+.about-block::after{
+  width:38vw;height:38vw;max-width:480px;max-height:480px;bottom:-22%;left:-6%;
+  background:radial-gradient(circle,rgba(246,187,212,.7),transparent 62%);opacity:.14;
+  animation:orbFloatB 23s var(--ease-soft) infinite;
+}
+.footer::before{
+  width:50vw;height:50vw;max-width:680px;max-height:680px;bottom:-34%;left:-10%;
+  background:radial-gradient(circle,rgba(207,93,171,.9),transparent 60%);
+  animation:orbFloatB 21s var(--ease-soft) infinite;
+}
+
+/* ---------- N3. RICHER IMPACT CARDS ---------- */
+.impact-card{position:relative;overflow:hidden}
+.impact-card::before{
+  content:"";position:absolute;right:-60px;bottom:-60px;z-index:0;
+  width:240px;height:240px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(246,187,212,.55),transparent 66%);
+  filter:blur(14px);opacity:.85;
+}
+.impact-card > *{position:relative;z-index:1}
+.impact-num{position:relative;display:inline-block}
+.impact-num::after{                       /* thin underline accent under the big number, grows in once counted */
+  content:"";position:absolute;left:2px;bottom:-12px;height:4px;width:0;border-radius:4px;
+  background:linear-gradient(90deg,var(--pink-deep),var(--pink));
+  transition:width 1s var(--ease) .2s;
+}
+.impact-num.is-counted::after{width:54px}
+
+/* ---------- N4. SECTION-WIDE soft top glow on light sections ---------- */
+#work::before,#impact::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:70vw;height:340px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center top,rgba(246,187,212,.35),transparent 70%);
+}
+#work > .shell,#impact > .shell{position:relative;z-index:1}
+
+/* ===================================================================
+   P. AGENCY-GRADE PRELOADER (rotating word reel + live counter + curtain wipe)
+   =================================================================== */
+#loading-screen{                                /* override base fade → curtain wipe */
+  clip-path:inset(0 0 0 0);
+  transition:clip-path .95s cubic-bezier(.76,0,.24,1),visibility 0s linear .95s;
+}
+#loading-screen.hidden{opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0)}
+
+.ld-aurora{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55% 45% at 72% 28%,rgba(207,93,171,.26),transparent 62%),
+             radial-gradient(48% 48% at 18% 82%,rgba(246,187,212,.14),transparent 60%);
+  animation:ldAurora 9s ease-in-out infinite;
+}
+@keyframes ldAurora{0%,100%{opacity:.7;transform:scale(1) translate(0,0)}50%{opacity:1;transform:scale(1.12) translate(2%,-2%)}}
+.ld-grid{position:absolute;inset:0;z-index:1;padding:clamp(22px,4vw,56px);display:flex;flex-direction:column}
+.ld-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ld-brand{font-family:var(--font-mark);font-size:clamp(22px,2.6vw,32px);color:var(--pink)}
+.ld-brand b{color:var(--paper)}
+.ld-loc{color:rgba(242,242,242,.4)}
+
+.ld-center{margin:auto 0;display:flex;flex-direction:column;gap:clamp(14px,1.8vw,24px)}
+.ld-pre{color:rgba(242,242,242,.42)}
+
+/* name that FILLS as the loader progresses (outline ghost + clipped fill) */
+.ld-name-big{position:relative;display:inline-block;margin:0}
+.ld-name-layer{
+  margin:0;font-weight:800;letter-spacing:-.035em;line-height:.9;
+  font-size:clamp(50px,11vw,164px);white-space:nowrap;
+}
+.ld-name-ghost{
+  color:transparent;-webkit-text-stroke:1.4px rgba(246,187,212,.45);
+}
+.ld-name-fill{
+  position:absolute;top:0;left:0;
+  clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);
+  -webkit-text-stroke:0;will-change:clip-path;
+}
+.ld-name-fill b{font-weight:800;color:var(--paper)}
+.ld-name-fill em{font-style:normal;color:var(--pink)}
+.ld-roles{
+  display:flex;gap:14px;align-items:center;margin-top:8px;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(242,242,242,.5);opacity:0;animation:ldFade .7s ease .55s forwards;
+}
+.ld-roles em{color:var(--pink);font-style:normal}
+@keyframes ldFade{to{opacity:1}}
+
+.ld-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ld-status{display:inline-flex;align-items:center;gap:11px;color:rgba(242,242,242,.55)}
+.ld-livedot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:livePulse 1.5s ease infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(246,187,212,.5)}70%{box-shadow:0 0 0 10px rgba(246,187,212,0)}100%{box-shadow:0 0 0 0 rgba(246,187,212,0)}}
+.ld-count{font-weight:800;font-size:clamp(46px,8vw,108px);line-height:.86;color:var(--paper);letter-spacing:-.03em;display:flex;align-items:flex-start;font-variant-numeric:tabular-nums}
+.ld-count i{font-style:normal;font-family:var(--font-mono);font-size:.32em;color:var(--pink);margin:.35em 0 0 6px}
+
+.ld-progress{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(242,242,242,.12)}
+.ld-progress .loader-bar{           /* width driven by JS; overrides base bar rule */
+  position:static;display:block;height:100%;width:0;animation:none;border-radius:0;
+  background:linear-gradient(90deg,var(--pink),var(--pink-deep));
+  box-shadow:0 0 16px rgba(207,93,171,.6);transition:width .14s linear;
+}
+@media (max-width:600px){
+  .ld-role{font-size:9px}
+  .ld-count i{font-size:.4em}
+}
+
+/* ===================================================================
+   Q. PROCESS — interactive expanding accordion (+ CSS-3D models)
+   =================================================================== */
+.process{position:relative}
+.proc-hint{color:var(--pink-deep);font-weight:700}
+
+.proc-accordion{display:flex;gap:14px;margin-top:6px;height:clamp(400px,54vh,486px)}
+.proc-panel{
+  position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;
+  border-radius:22px;padding:30px;color:var(--paper);
+  background:linear-gradient(165deg,#1d1b15,#100f0a);
+  border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;
+  transition:flex .7s cubic-bezier(.76,0,.24,1),border-color .4s var(--ease);
+}
+/* expand logic: default-open panel is wide; hovering the row hands control to :hover */
+.proc-panel.is-open{flex:4.4 1 0}
+.proc-accordion:hover .proc-panel.is-open{flex:1 1 0}
+.proc-accordion .proc-panel:hover{flex:4.4 1 0;border-color:rgba(246,187,212,.32)}
+
+.proc-panel::before{                 /* corner glow when open */
+  content:"";position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(207,93,171,.45),transparent 66%);filter:blur(14px);
+  opacity:0;transition:opacity .6s var(--ease);pointer-events:none;
+}
+.proc-panel.is-open::before{opacity:.75}
+.proc-accordion:hover .proc-panel.is-open::before{opacity:0}
+.proc-panel:hover::before{opacity:.95}
+
+.proc-num{font-weight:800;font-size:clamp(38px,3.6vw,60px);line-height:1;letter-spacing:-.03em;color:rgba(255,255,255,.13);position:relative;z-index:2}
+
+/* collapsed: vertical step title centred */
+.proc-vtitle{
+  position:absolute;left:50%;bottom:34px;z-index:2;margin:0;
+  writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);
+  font-weight:800;font-size:clamp(17px,1.4vw,21px);letter-spacing:.02em;white-space:nowrap;color:var(--paper);
+  opacity:1;transition:opacity .4s var(--ease);
+}
+.proc-panel.is-open .proc-vtitle{opacity:0}
+.proc-accordion:hover .proc-panel.is-open .proc-vtitle{opacity:1}
+.proc-panel:hover .proc-vtitle{opacity:0}
+
+/* expanded: full detail (hidden until open) */
+.proc-detail{
+  position:absolute;left:30px;right:30px;bottom:30px;z-index:2;max-width:400px;
+  display:flex;flex-direction:column;gap:12px;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .5s var(--ease) .06s,transform .5s var(--ease) .06s;
+}
+.proc-panel.is-open .proc-detail{opacity:1;transform:none;pointer-events:auto}
+.proc-accordion:hover .proc-panel.is-open .proc-detail{opacity:0;transform:translateY(10px)}
+.proc-panel:hover .proc-detail{opacity:1;transform:none;pointer-events:auto}
+.proc-kicker{color:var(--pink);letter-spacing:.2em}
+.proc-title{font-weight:800;font-size:clamp(22px,2vw,30px);line-height:1.08;letter-spacing:-.015em}
+.proc-desc{color:rgba(242,242,242,.62);font-size:14.5px;line-height:1.62}
+.proc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.proc-tags span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:6px 11px;border-radius:30px;background:rgba(255,255,255,.07);color:rgba(242,242,242,.82)}
+
+/* spinning 3D model — top-right, shown when open */
+.proc-3d{position:absolute;top:28px;right:28px;z-index:2;width:60px;height:60px;perspective:460px;
+  opacity:0;transition:opacity .5s var(--ease) .12s}
+.proc-panel.is-open .proc-3d{opacity:1}
+.proc-accordion:hover .proc-panel.is-open .proc-3d{opacity:0}
+.proc-panel:hover .proc-3d{opacity:1}
+.cube,.pyramid,.rings3d{transform-style:preserve-3d;position:relative;margin:auto}
+
+/* cube */
+.cube{width:42px;height:42px;margin:12px;animation:spin3d 9s linear infinite}
+.cube .face{position:absolute;width:42px;height:42px;border:1.6px solid var(--pink);background:rgba(246,187,212,.05);box-shadow:0 0 14px rgba(246,187,212,.12) inset}
+.fx{transform:rotateY(0deg) translateZ(21px)}
+.fx2{transform:rotateY(180deg) translateZ(21px)}
+.fy{transform:rotateY(90deg) translateZ(21px)}
+.fy2{transform:rotateY(-90deg) translateZ(21px)}
+.fz{transform:rotateX(90deg) translateZ(21px)}
+.fz2{transform:rotateX(-90deg) translateZ(21px)}
+
+/* pyramid (4 triangular faces) */
+.pyramid{width:46px;height:42px;animation:spinUp 8s linear infinite}
+.pface{position:absolute;left:0;bottom:0;width:46px;height:42px;transform-origin:50% 100%;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(rgba(246,187,212,.28),rgba(207,93,171,.04));
+  outline:1px solid rgba(246,187,212,.35);}
+.pf1{transform:rotateY(0deg)   translateZ(15px) rotateX(24deg)}
+.pf2{transform:rotateY(90deg)  translateZ(15px) rotateX(24deg)}
+.pf3{transform:rotateY(180deg) translateZ(15px) rotateX(24deg)}
+.pf4{transform:rotateY(270deg) translateZ(15px) rotateX(24deg)}
+
+/* gyroscope rings (atom) */
+.rings3d{width:54px;height:54px;animation:spinUp 10s linear infinite}
+.r3{position:absolute;inset:0;border-radius:50%;border:1.6px solid var(--pink);box-shadow:0 0 12px rgba(246,187,212,.18)}
+.r3a{transform:rotateX(72deg)}
+.r3b{transform:rotateY(60deg) rotateX(72deg);border-color:var(--pink-deep)}
+.r3c{transform:rotateY(120deg) rotateX(72deg)}
+
+@keyframes spin3d{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes spinUp{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+
+@media (max-width:1024px){.proc-accordion{height:clamp(360px,46vh,440px)}}
+/* mobile + touch: stack vertically, every panel fully open as a static card */
+@media (max-width:768px){
+  .proc-accordion{flex-direction:column;height:auto;gap:14px}
+  .proc-panel,.proc-panel.is-open{flex:auto;min-height:auto;padding:28px 26px}
+  .proc-vtitle{display:none}
+  .proc-detail{position:static;opacity:1;transform:none;pointer-events:auto;max-width:none;margin-top:20px}
+  .proc-3d{opacity:1;top:24px;right:24px}
+  .proc-panel::before{opacity:.5}
+  .proc-hint{display:none}
+}
+
+/* ===================================================================
+   R. ABOUT SIGNATURE (replaces the duplicate profile photo)
+   =================================================================== */
+.about-sign{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.about-sign .mark{
+  font-family:var(--font-mark);font-size:clamp(30px,3.4vw,48px);line-height:1;
+  color:var(--pink);transform:rotate(-3deg);transform-origin:left center;
+}
+.about-sign-line{width:132px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--pink),transparent)}
+
+/* ===================================================================
+   S. SELECTED WORK — premium showcase
+   (corner glow, faded index badge, tag pills, dot nav, staggered detail
+   cascade, crafted per-project visuals so every slot feels shipped)
+   =================================================================== */
+.sw-left,.sw-right{position:relative}
+.sw-left{overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.sw-left::before{
+  content:"";position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(207,93,171,.5),transparent 66%);filter:blur(20px);
+  opacity:.85;pointer-events:none;z-index:0;
+}
+.sw-left::after{
+  content:"";position:absolute;left:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,187,212,.28),transparent 70%);filter:blur(24px);
+  opacity:.6;pointer-events:none;z-index:0;
+}
+.sw-right{overflow:hidden;border:1px solid rgba(18,20,30,.06)}
+.sw-right::before{
+  content:"";position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(207,93,171,.16),transparent 70%);pointer-events:none;z-index:0;
+}
+.sw-left.tilt::after,.sw-right.tilt::after{border-radius:18px}
+.sw-visual,.sw-details{position:relative;z-index:1}
+
+/* faded editorial index number, top-right of the dark visual (clear of the browser-chrome dots) */
+.sw-index{
+  position:absolute;top:16px;right:26px;z-index:2;
+  font-weight:800;font-size:clamp(36px,3.2vw,52px);line-height:1;letter-spacing:-.03em;
+  color:rgba(255,255,255,.14);pointer-events:none;
+}
+
+/* category tag pills (replace plain "A · B" eyebrow text) */
+.sw-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.sw-tags span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;padding:6px 11px;
+  border-radius:30px;background:rgba(207,93,171,.08);color:var(--pink-deep);border:1px solid rgba(207,93,171,.18)}
+
+/* staggered cascade for problem/approach/built + stats on project change */
+.sw-section,.sw-stat{transition:opacity .48s var(--ease),transform .48s var(--ease)}
+.sw-details.anim-exit .sw-section,.sw-details.anim-exit .sw-stat,
+.sw-details.anim-enter .sw-section,.sw-details.anim-enter .sw-stat{opacity:0;transform:translateY(12px)}
+.sw-body .sw-section:nth-child(1){transition-delay:.02s}
+.sw-body .sw-section:nth-child(2){transition-delay:.08s}
+.sw-body .sw-section:nth-child(3){transition-delay:.14s}
+.sw-stats .sw-stat:nth-child(1){transition-delay:.18s}
+.sw-stats .sw-stat:nth-child(2){transition-delay:.22s}
+
+/* nav buttons reuse the site's existing .arrow-btn component (see Impact slider) */
+.sw-nav-buttons{display:flex;gap:14px;align-items:center}
+
+/* dot navigation */
+.sw-dots{display:flex;gap:4px;align-items:center}
+.sw-dot{width:24px;height:24px;display:grid;place-items:center;background:none;border:none;padding:0}
+.sw-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink-12);transition:width .35s var(--ease),background .3s var(--ease)}
+.sw-dot.is-active::after{width:22px;border-radius:6px;background:linear-gradient(90deg,var(--pink-deep),var(--pink))}
+
+/* ---- shared "browser chrome" frame used by every project card ---- */
+.proj-frame{position:relative;width:100%;height:100%;min-height:420px;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,#1a1a1a,#0c0c0c);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.proj-frame-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;flex:none;
+  background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.term-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.term-dot.r{background:#ff5f57}.term-dot.y{background:#febc2e}.term-dot.g{background:#28c840}
+.proj-frame-url{margin-left:8px;font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,.4);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-frame-body{position:relative;flex:1;min-height:0}
+
+/* real project screenshot, ken-burns on hover, scrim for legible overlay text */
+.proj-shot{position:absolute;inset:0}
+.proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  display:block;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.sw-left:hover .proj-shot img{transform:scale(1.1)}
+.proj-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(6,5,8,.92),rgba(6,5,8,.3) 46%,transparent 78%)}
+
+/* small decorative accents floating over a real screenshot (corner flourish, not covering it) */
+.proj-sticker{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+
+/* floating credibility chips (stat badges) pinned over a screenshot */
+.proj-chips{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.term-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;color:rgba(255,255,255,.75);
+  background:rgba(12,12,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:5px 10px;border-radius:30px;border:1px solid rgba(255,255,255,.08)}
+.term-badge i{width:6px;height:6px;border-radius:50%;background:var(--pink);display:inline-block}
+
+/* title + tag overlay anchored at the bottom of any card body */
+.proj-title-overlay{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;color:var(--paper)}
+.proj-title-overlay .sw-badge{display:inline-block;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:999px;
+  font-size:12px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.proj-title-overlay .sw-visual-title{font-size:clamp(24px,2.2vw,32px);margin-top:8px;text-shadow:0 8px 24px rgba(0,0,0,.6)}
+.proj-title-overlay .tags{margin-top:8px;color:rgba(255,255,255,.85);font-size:13px}
+
+@media (max-width:680px){
+  .sw-nav{flex-wrap:wrap;row-gap:14px}
+  .sw-dots{order:3;width:100%;justify-content:center}
+  .sw-index{font-size:32px;top:12px;right:18px}
+}
+
+/* ===================================================================
+   T. LANDING-PAGE MOTION EXPANSION
+   (section-title mask reveals, contact aurora + magnetic links,
+   promo curtain-wipe entrance — armed only via JS so no-JS/reduced
+   motion always shows full content immediately)
+   =================================================================== */
+
+/* section headings sweep up into place the first time they're scrolled to */
+.h-mask{overflow:hidden}
+.h-mask .h-inner{display:inline-block}
+.h-mask.h-armed .h-inner{
+  transform:translateY(112%);opacity:0;
+  transition:transform .85s var(--ease),opacity .85s var(--ease);
+}
+.h-mask.h-armed.h-in .h-inner{transform:translateY(0);opacity:1}
+
+/* contact section: same soft aurora depth as the other dark/feature sections */
+#contact{position:relative;overflow:hidden}
+#contact > .shell{position:relative;z-index:1}
+#contact::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+  width:44vw;height:44vw;max-width:600px;max-height:600px;top:-20%;left:50%;
+  transform:translateX(-50%);filter:blur(90px);opacity:.16;
+  background:radial-gradient(circle,rgba(207,93,171,.9),transparent 62%);
+  animation:orbFloatA 20s var(--ease-soft) infinite;
+}
+
+/* curtain-wipe entrance for the Bloopix promo frame */
+.promo-frame.pf-armed{clip-path:inset(0 100% 0 0);transition:clip-path .95s cubic-bezier(.76,0,.24,1)}
+.promo-frame.pf-armed.pf-in{clip-path:inset(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  .h-mask.h-armed .h-inner{opacity:1!important;transform:none!important}
+  .promo-frame.pf-armed{clip-path:inset(0 0 0 0)!important}
+  #contact::before{animation:none}
+  .impact-num::after{transition:none}
+}
+
+/* ---------- N. REDUCED MOTION — disable the heavy stuff ---------- */
+@media (prefers-reduced-motion:reduce){
+  #webgl-hero{display:none!important}
+  .hero::before,.hero::after{animation:none}
+  #grain{animation:none;opacity:.03}
+  .grad-accent{animation:none}
+  #to-top .ring{animation:none}
+  .scroll-hint .mouse::after{animation:none}
+  .about-block::before,.about-block::after,.footer::before{animation:none}
+  .cube,.pyramid,.rings3d,.ld-livedot,.ld-aurora{animation:none}
+  .soon-ring,.soon-live{animation:none}
+  .sw-section,.sw-stat{opacity:1!important;transform:none!important}
+  .proj-shot img{transition:none}
+  .ld-name-fill{clip-path:none}
+  .ld-roles{opacity:1;animation:none}
+  .hf-seal>svg,.hf-blob,.hf-chip-dot{animation:none}
+  .hf-img{transform:none}
+  /* process accordion → static stacked cards so no content stays hidden */
+  .proc-accordion{flex-direction:column;height:auto}
+  .proc-panel,.proc-panel.is-open{flex:auto;min-height:auto}
+  .proc-vtitle{display:none}
+  .proc-detail{position:static;opacity:1;transform:none;pointer-events:auto;max-width:none;margin-top:20px}
+  .proc-3d{opacity:1}
+  .t-hero .char,.t-hero.split-head .char{opacity:1!important;transform:none!important}
+  [data-anim]{opacity:1!important;transform:none!important}
+}
+
+/* ---------- O. small screens: lighten effects ---------- */
+@media (max-width:640px){
+  #grain{opacity:.04}
+  .hero::before,.hero::after{filter:blur(54px);opacity:.4}
+  #to-top{right:16px;bottom:16px;width:48px;height:48px}
+}

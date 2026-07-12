@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed Uvaish V — AI &amp; Data Science · Web</title>
+  <meta name="description"
+    content="Mohamed Uvaish V — B.Tech AI &amp; Data Science student building AI agents, responsive web interfaces and data dashboards. Portfolio, projects and contact." />
+  <meta name="author" content="Mohamed Uvaish V" />
+  <meta property="og:title" content="Mohamed Uvaish V — AI &amp; Data Science · Web" />
+  <meta property="og:description"
+    content="AI agents, responsive web and data dashboards. Second-year B.Tech (AI &amp; Data Science)." />
+  <meta property="og:type" content="website" />
+
+  <!-- fonts: Permanent Marker (display accent) + Source Code Pro (mono labels); Metropolis is self-hosted -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Source+Code+Pro:wght@500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- vendor CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/enhance.css" />
+  <noscript>
+    <style>
+      #loading-screen {
+        display: none !important
+      }
+
+      .animate-el,
+      .edge-el {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      #webgl-hero,
+      #grain,
+      #scroll-progress,
+      #to-top,
+      #cursor-trail {
+        display: none !important
+      }
+
+      .t-hero .char,
+      [data-anim] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+  <!-- ============ SCROLL PROGRESS + GRAIN OVERLAY ============ -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- ============ LOADING SCREEN (name fills with the loading %) ============ -->
+  <div id="loading-screen">
+    <div class="ld-aurora" aria-hidden="true"></div>
+    <div class="ld-grid">
+      <div class="ld-top">
+        <span class="ld-brand mark">uvaish<b>.</b></span>
+        <span class="ld-loc label">Portfolio © 2026</span>
+      </div>
+
+      <div class="ld-center">
+        <span class="ld-pre label">B.Tech · AI &amp; Data Science · Web</span>
+        <h2 class="ld-name-big" aria-label="Mohamed Uvaish">
+          <span class="ld-name-layer ld-name-ghost" aria-hidden="true">Mohamed<br>Uvaish.</span>
+          <span class="ld-name-layer ld-name-fill" aria-hidden="true"><b>Mohamed</b><br><em>Uvaish.</em></span>
+        </h2>
+        <div class="ld-roles">
+          <span>Developer</span><em>·</em><span>Designer</span><em>·</em><span>Data</span>
+        </div>
+      </div>
+
+      <div class="ld-foot">
+        <span class="label ld-status"><i class="ld-livedot"></i>Loading experience</span>
+        <div class="ld-count"><span id="load-num">0</span><i>%</i></div>
+      </div>
+
+      <div class="ld-progress"><span class="loader-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR (+ trailing dot) ============ -->
+  <div id="cursor" class="hide-m hidden"><span id="cursor-label"></span></div>
+  <div id="cursor-trail" aria-hidden="true"></div>
+
+  <!-- Inline fallback: hide preloader if scripts fail to run -->
+  <script>
+    (function () {
+      try {
+        var hideFallback = function () {
+          var ls = document.getElementById('loading-screen');
+          if (!ls) return;
+          if (!ls.classList.contains('hidden')) {
+            console.warn('Preloader fallback: hiding loading-screen');
+            ls.classList.add('hidden');
+            document.body.classList.add('show-edge-el');
+          }
+        };
+        // If DOM ready, schedule quickly; otherwise run on DOMContentLoaded
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+          setTimeout(hideFallback, 100);
+        } else {
+          document.addEventListener('DOMContentLoaded', function () { setTimeout(hideFallback, 100); });
+        }
+      } catch (e) {/* noop */ }
+    })();
+  </script>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header edge-el">
+    <div class="shell">
+      <a href="#top" class="brand" data-cursor-type="link">uvaish<b>.</b></a>
+      <div class="nav-meta">
+        <span class="label">Tamil Nadu, India</span>
+        <button class="trg--nav" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ FULLSCREEN NAV ============ -->
+  <nav id="nav" class="closed" aria-label="Primary">
+    <div class="shell">
+      <div class="nav-links">
+        <a href="#work"><span class="idx">01</span>Work</a>
+        <a href="#about"><span class="idx">02</span>About</a>
+        <a href="#impact"><span class="idx">03</span>Impact</a>
+        <a href="#contact"><span class="idx">04</span>Contact</a>
+      </div>
+      <div class="nav-foot">
+        <a href="https://www.linkedin.com/in/mohamed-uvaish-a4b859325/" target="_blank" rel="noopener"
+          data-cursor-type="link">LinkedIn</a>
+        <a href="mailto:mohameduvaish132@gmail.com" data-cursor-type="link">Email</a>
+        <!-- PLACEHOLDER: add your GitHub profile URL -->
+        <a href="https://github.com/uvaish2007" data-cursor-type="link" title="Add your GitHub URL">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <main id="top">
+    <section class="hero">
+      <div class="shell">
+
+        <div id="main-content" class="content animate-el">
+          <span class="label edge-el">AI &amp; Data Science · Web</span>
+          <div class="hero-headline">
+            <h1 class="t-hero">
+              <span>Code, data</span>
+              <span>&amp; a bit of</span>
+              <span class="pink">craft.</span>
+            </h1>
+            <!-- Vivus draws this signature in on load -->
+            <svg id="hero-sig" class="hero-sig hidden" viewBox="0 0 560 90" fill="none" aria-hidden="true">
+              <path d="M8 60 C 120 84, 250 84, 400 56 C 470 43, 520 44, 552 58" />
+              <path d="M40 74 C 160 90, 320 86, 470 70" />
+              <path d="M505 14 L 512 30 L 530 30 L 516 41 L 521 58 L 505 48 L 489 58 L 494 41 L 480 30 L 498 30 Z" />
+            </svg>
+          </div>
+          <p class="hero-lead t-lead">
+            I'm <strong>Mohamed Uvaish</strong> — a second-year B.Tech (AI &amp; Data Science) student.
+            I build AI agents, responsive web interfaces and data dashboards, and I help run digital
+            for my college's innovation &amp; incubation foundation.
+          </p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn--pink" data-magnetic="0.4" data-cursor-type="link"><span>See my work</span>
+              <svg class="arr" width="18" height="14" viewBox="0 0 18 14" fill="none">
+                <path d="M1 7h15M11 1l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button class="showreel-btn open--about-dialog" data-magnetic="0.3" data-cursor="get to know me"
+              data-cursor-type="play">
+              <span class="ring"><svg viewBox="0 0 16 18" fill="none">
+                  <path d="M15 9 0 18V0z" fill="currentColor" />
+                </svg></span>
+              <span>Get to know me</span>
+            </button>
+          </div>
+          <div class="hero-meta edge-el">
+            <div>
+              <div class="num">7.8<span class="pink">/10</span></div>
+              <div class="cap t-small">GPA · AI &amp; DS</div>
+            </div>
+            <div>
+              <div class="num">2</div>
+              <div class="cap t-small">shipped projects</div>
+            </div>
+            <div>
+              <div class="num">+40<span class="pink">%</span></div>
+              <div class="cap t-small">event reach lift</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- layered editorial profile composition -->
+        <div id="main-slides" class="hero-figure animate-el">
+          <span class="hf-blob" aria-hidden="true"></span>
+          <span class="hf-grid" aria-hidden="true"></span>
+
+          <!-- soft blurred echo of the portrait (depth) -->
+          <img class="hf-echo" src="images/profile.jpg" alt="" aria-hidden="true" />
+
+          <!-- main arch portrait -->
+          <figure class="hf-card">
+            <img class="hf-img" src="images/profile.jpg"
+              alt="Mohamed Uvaish V — AI &amp; Data Science student and web developer" width="520" height="650" />
+            <span class="hf-grade" aria-hidden="true"></span>
+            <span class="hf-grain" aria-hidden="true"></span>
+            <figcaption class="hf-id">
+              <span class="hf-role">AI &amp; Data Science · Web Developer</span>
+              <span class="hf-name">Mohamed Uvaish&nbsp;V</span>
+            </figcaption>
+          </figure>
+
+          <!-- rotating "open to work" seal -->
+          <div class="hf-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="hpSealPath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+              </defs>
+              <text>
+                <textPath href="#hpSealPath" startOffset="0">OPEN TO INTERNSHIPS · 2026 · AVAILABLE · </textPath>
+              </text>
+            </svg>
+            <span class="hf-seal-core">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+                <path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- floating glass info card -->
+          <div class="hf-chip">
+            <span class="hf-chip-dot" aria-hidden="true"></span>
+            <span class="hf-chip-text">
+              <span class="hf-chip-k">Currently</span>
+              <span class="hf-chip-v">Digital Mgmt · MSEC-IIF</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- scroll cue -->
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="mouse"></span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee edge-el" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI Agents <em class="dot">·</em> Prompt Engineering <em class="dot">·</em> Responsive Web <em
+            class="dot">·</em> Data Analytics <em class="dot">·</em> Python <em class="dot">·</em> JavaScript <em
+            class="dot">·</em> Git <em class="dot">·</em>&nbsp;</span>
+        <span>AI Agents <em class="dot">·</em> Prompt Engineering <em class="dot">·</em> Responsive Web <em
+            class="dot">·</em> Data Analytics <em class="dot">·</em> Python <em class="dot">·</em> JavaScript <em
+            class="dot">·</em> Git <em class="dot">·</em>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ PROCESS — interactive expanding accordion ============ -->
+    <section id="process" class="section process">
+      <div class="shell">
+        <div class="projects-head">
+          <div>
+            <span class="eyebrow label" data-aos="fade-up">Process</span>
+            <h2 class="t-h2 h-mask"><span class="h-inner">How I work<span class="pink">.</span></span></h2>
+          </div>
+          <p class="t-body" style="max-width:38ch;color:var(--ink-50)" data-aos="fade-up">
+            <span class="proc-hint">Hover a step to open it.</span> A repeatable way I take an idea from a messy brief
+            to something shipped, used and measured.
+          </p>
+        </div>
+
+        <div class="proc-accordion" data-aos="fade-up">
+
+          <article class="proc-panel is-open">
+            <span class="proc-num">01</span>
+            <div class="proc-3d" aria-hidden="true">
+              <div class="cube">
+                <span class="face fx"></span><span class="face fy"></span><span class="face fz"></span>
+                <span class="face fx2"></span><span class="face fy2"></span><span class="face fz2"></span>
+              </div>
+            </div>
+            <h3 class="proc-vtitle">Understand</h3>
+            <div class="proc-detail">
+              <span class="proc-kicker label">Discover</span>
+              <h3 class="proc-title">Understand the problem</h3>
+              <p class="proc-desc">I start with the real problem and the people it affects — mapping requirements,
+                constraints and what success actually looks like before a line of code.</p>
+              <div class="proc-tags"><span>Research</span><span>Requirements</span><span>Scoping</span></div>
+            </div>
+          </article>
+
+          <article class="proc-panel">
+            <span class="proc-num">02</span>
+            <div class="proc-3d" aria-hidden="true">
+              <div class="pyramid">
+                <span class="pface pf1"></span><span class="pface pf2"></span><span class="pface pf3"></span><span
+                  class="pface pf4"></span>
+              </div>
+            </div>
+            <h3 class="proc-vtitle">Build</h3>
+            <div class="proc-detail">
+              <span class="proc-kicker label">Design &amp; build</span>
+              <h3 class="proc-title">Design &amp; build it</h3>
+              <p class="proc-desc">I plan the structure and experience, then write clean, accessible, version-controlled
+                code — with motion and detail that serve the user, not decoration.</p>
+              <div class="proc-tags"><span>UX</span><span>Clean code</span><span>Git workflow</span></div>
+            </div>
+          </article>
+
+          <article class="proc-panel">
+            <span class="proc-num">03</span>
+            <div class="proc-3d" aria-hidden="true">
+              <div class="rings3d">
+                <span class="r3 r3a"></span><span class="r3 r3b"></span><span class="r3 r3c"></span>
+              </div>
+            </div>
+            <h3 class="proc-vtitle">Ship</h3>
+            <div class="proc-detail">
+              <span class="proc-kicker label">Ship &amp; measure</span>
+              <h3 class="proc-title">Ship &amp; measure</h3>
+              <p class="proc-desc">I deploy, track what really happened and iterate — honest metrics over vanity
+                numbers. Results like +40% reach and −50% manual effort come from this loop.</p>
+              <div class="proc-tags"><span>Deploy</span><span>Analytics</span><span>Iterate</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK / PROJECT SHOWCASE ============ -->
+    <section id="work" class="section section--spacious">
+      <div class="shell">
+        <div class="projects-head projects-head--premium">
+          <div>
+            <span class="eyebrow label">Selected work</span>
+            <h2 class="t-h2 h-mask"><span class="h-inner">Things I've built.</span></h2>
+            <p class="t-body projects-head__intro">A premium showcase of the work I ship — crafted with clarity, motion
+              and polished detail.</p>
+          </div>
+          <p class="t-body" style="max-width:34ch;color:var(--ink-50)">Two shipped projects below — more landing soon.
+          </p>
+        </div>
+
+        <!-- project carousel: content is rendered by the script at the bottom of this section -->
+        <div class="sw-container" data-aos="fade-up">
+          <div class="sw-grid">
+            <div class="sw-left">
+              <span class="sw-index" id="sw-index" aria-hidden="true">01</span>
+              <div id="sw-visual" class="sw-visual" aria-live="polite"></div>
+            </div>
+            <div class="sw-right">
+              <div id="sw-details" class="sw-details">
+                <div class="sw-top">
+                  <div class="sw-eyebrow sw-tags" aria-hidden="true"></div>
+                </div>
+                <div class="sw-body">
+                  <div class="sw-section">
+                    <span class="k">Problem</span>
+                    <p class="v sw-problem">Loading…</p>
+                  </div>
+                  <div class="sw-section">
+                    <span class="k">Approach</span>
+                    <p class="v sw-approach">Loading…</p>
+                  </div>
+                  <div class="sw-section">
+                    <span class="k">Built</span>
+                    <p class="v sw-built">Loading…</p>
+                  </div>
+                </div>
+                <div class="sw-stats" aria-hidden="false"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-nav">
+            <div class="sw-nav-buttons">
+              <button id="sw-prev" class="arrow-btn" aria-label="Previous project" data-cursor-type="drag"><svg
+                  viewBox="0 0 18 14" fill="none">
+                  <path d="M17 7H2M7 1 1 7l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></button>
+              <button id="sw-next" class="arrow-btn" aria-label="Next project" data-cursor-type="drag"><svg
+                  viewBox="0 0 18 14" fill="none">
+                  <path d="M1 7h15M11 1l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg></button>
+            </div>
+            <div class="sw-dots" id="sw-dots" role="tablist" aria-label="Select project"></div>
+            <div class="sw-progress">
+              <div id="sw-counter" class="step-progress-num">01 — 02</div>
+              <div class="step-progress-bar" aria-hidden="true">
+                <span id="sw-progress-fill" class="step-progress-fill" style="width:50%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var projects = [
+              { id: 1, title: 'Bloopix Studio', year: '2026', categories: ['Brand Design', 'Sticker Art', 'GSAP'], problem: 'Needed a distinctive brand identity and animated storefront presence for a premium sticker studio.', approach: 'Built a cohesive visual identity with die-cut product showcases, motion ad campaigns, and a multi-platform storefront on Redbubble.', built: 'Animated brand promo in HTML · CSS · JS · GSAP, sticker collection across Pinterest, Redbubble & Instagram.', stats: [{ value: '7', label: 'sticker drops launched' }, { value: '3', label: 'platforms live' }], visualType: 'stickers' },
+              { id: 2, title: 'Responsive Portfolio Website', year: '2026', categories: ['Frontend · Web', 'HTML5', 'CSS3', 'JavaScript'], problem: 'Needed an elegant, fast, and highly accessible portfolio to showcase premium frontend design and engineering work.', approach: 'Created a distraction-free user experience using semantic elements, custom CSS variables, and fluid typography.', built: 'A fast, accessible, mobile-first personal site built with semantic HTML, WCAG best practices, and an SEO-friendly structure.', stats: [{ value: '100%', label: 'Lighthouse accessibility' }, { value: '0.4s', label: 'First Contentful Paint' }], visualType: 'terminal' }
+            ];
+
+            var idx = 0;
+            var $visual = document.getElementById('sw-visual');
+            var $details = document.getElementById('sw-details');
+            var $fill = document.getElementById('sw-progress-fill');
+            var $counter = document.getElementById('sw-counter');
+            var $dots = document.getElementById('sw-dots');
+
+            if ($dots) {
+              $dots.innerHTML = projects.map(function (p, i) { return '<button class="sw-dot" data-i="' + i + '" role="tab" aria-label="Go to project ' + (i + 1) + '"></button>'; }).join('');
+              $dots.addEventListener('click', function (e) {
+                var b = e.target.closest('.sw-dot');
+                if (!b) return;
+                changeTo(parseInt(b.getAttribute('data-i'), 10));
+              });
+            }
+
+            function syncDots() {
+              if (!$dots) return;
+              Array.prototype.forEach.call($dots.children, function (b, i) { b.classList.toggle('is-active', i === idx); });
+            }
+
+            function render() {
+              var p = projects[idx];
+              $counter.textContent = String(p.id).padStart(2, '0') + ' — ' + String(projects.length).padStart(2, '0');
+              $fill.style.width = ((idx + 1) / projects.length * 100) + '%';
+              syncDots();
+              // visual: real screenshot for shipped projects, wired-and-waiting mock for the open slot
+              if (p.visualType === 'stickers') {
+                $visual.innerHTML = `
+                <div class="proj-frame">
+                  <div class="proj-frame-bar">
+                    <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+                    <span class="proj-frame-url">bloopix-promo.html</span>
+                  </div>
+                  <div class="proj-frame-body">
+                    <div class="proj-shot"><img src="images/work-bloopix.png" alt="Bloopix Studio sticker shop landing page" loading="lazy"></div>
+                    <div class="proj-sticker" style="top:14px;left:14px;width:58px;height:58px" aria-hidden="true">
+                      <svg viewBox="0 0 200 120"><path d="M 15,60 C 15,30 35,15 90,12 C 140,10 185,25 185,60 C 185,90 155,108 100,108 C 45,108 15,90 15,60 Z" fill="#fff"/><g transform="translate(10,8)"><rect x="15" y="10" width="150" height="85" rx="12" fill="#E0F2FE"/><path d="M 30,75 L 140,75 L 130,55 C 120,40 100,40 90,40 L 60,40 C 50,40 40,40 35,55 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><circle cx="75" cy="52" r="14" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/></g></svg>
+                    </div>
+                    <div class="proj-sticker" style="bottom:76px;right:16px;width:46px;height:46px" aria-hidden="true">
+                      <svg viewBox="0 0 160 130"><path d="M 80,118 C 55,100 15,70 15,42 C 15,18 38,10 56,18 C 68,24 75,32 80,36 C 85,32 92,24 104,18 C 122,10 145,18 145,42 C 145,70 105,100 80,118 Z" fill="#fff"/><g transform="translate(0,5)"><path d="M 80,110 C 55,92 18,65 18,38 C 18,15 40,8 58,16 C 68,21 75,29 80,33 C 85,29 92,21 102,16 C 120,8 142,15 142,38 C 142,65 105,92 80,110 Z" fill="#FF85A2"/></g></svg>
+                    </div>
+                    <div class="proj-title-overlay">
+                      <div class="sw-badge">Brand Design</div>
+                      <h3 class="sw-visual-title">Bloopix Studio</h3>
+                      <div class="tags">Brand Design · Sticker Art · GSAP</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+              } else if (p.visualType === 'terminal') {
+                $visual.innerHTML = `
+                <div class="proj-frame">
+                  <div class="proj-frame-bar">
+                    <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+                    <span class="proj-frame-url">index.html</span>
+                  </div>
+                  <div class="proj-frame-body">
+                    <div class="proj-shot"><img src="images/portfolio.png" alt="Responsive Portfolio Website hero section" loading="lazy"></div>
+                    <div class="proj-chips">
+                      <span class="term-badge"><i></i>100% a11y</span>
+                      <span class="term-badge"><i></i>0.4s FCP</span>
+                    </div>
+                    <div class="proj-title-overlay">
+                      <div class="sw-badge">Frontend · Web</div>
+                      <h3 class="sw-visual-title">Responsive Portfolio Website</h3>
+                      <div class="tags">HTML5 · CSS3 · JavaScript</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+              }
+              // index badge + tag pills
+              document.getElementById('sw-index').textContent = String(p.id).padStart(2, '0');
+              $details.querySelector('.sw-eyebrow').innerHTML = (p.categories || []).map(function (c) { return '<span>' + c + '</span>'; }).join('');
+              $details.querySelector('.sw-problem').textContent = p.problem;
+              $details.querySelector('.sw-approach').textContent = p.approach;
+              $details.querySelector('.sw-built').textContent = p.built;
+              var stats = $details.querySelector('.sw-stats');
+              stats.innerHTML = p.stats.map(function (s) { return '<div class="sw-stat"><div class="sw-stat-val">' + s.value + '</div><div class="sw-stat-label">' + s.label + '</div></div>'; }).join('');
+            }
+
+            var isAnimating = false;
+
+            function changeTo(newIdx) {
+              if (isAnimating) return;
+              if (newIdx === idx) return;
+              isAnimating = true;
+              // add exit classes
+              $visual.classList.add('anim-exit');
+              $details.classList.add('anim-exit');
+
+              // wait for exit animation then swap content
+              setTimeout(function () {
+                idx = (newIdx + projects.length) % projects.length;
+                render();
+                // force reflow so enter animation runs
+                void $visual.offsetWidth;
+                $visual.classList.remove('anim-exit');
+                $details.classList.remove('anim-exit');
+                $visual.classList.add('anim-enter');
+                $details.classList.add('anim-enter');
+                // cleanup after enter
+                setTimeout(function () {
+                  $visual.classList.remove('anim-enter');
+                  $details.classList.remove('anim-enter');
+                  isAnimating = false;
+                }, 420);
+              }, 260);
+            }
+
+            document.getElementById('sw-prev').addEventListener('click', function () { changeTo(idx - 1); });
+            document.getElementById('sw-next').addEventListener('click', function () { changeTo(idx + 1); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { changeTo(idx - 1); } if (e.key === 'ArrowRight') { changeTo(idx + 1); } });
+
+            // initial render
+            render();
+          })();
+        </script>
+
+      </div>
+    </section>
+
+    <!-- ============ BLOOPIX PROMO ============ -->
+    <section id="promo" class="section promo-section">
+      <div class="shell">
+        <div class="projects-head">
+          <div>
+            <span class="eyebrow label" data-aos="fade-up">Promo</span>
+            <h2 class="t-h2 h-mask"><span class="h-inner">Bloopix Studio showcase</span></h2>
+          </div>
+          <p class="t-body" style="max-width:38ch;color:var(--ink-50)" data-aos="fade-up">
+            Watch the full Bloopix promo inside the site. This section showcases the studio’s animated brand piece with
+            a rich interactive frame and motion-forward presentation.
+          </p>
+        </div>
+
+        <div class="promo-panel" data-aos="fade-up">
+          <div class="promo-copy">
+            <span class="label">Featured animation</span>
+            <h3 class="t-h3">Bloopix Studio Promo</h3>
+            <p class="t-body" style="max-width:44ch;">A compact motion showcase for the Bloopix brand. The promo plays
+              directly on the page and highlights rich product, UI and storyboard animation.</p>
+            <a class="btn btn--pink" href="Bloopix%20Promo%201x1.html" target="_blank" rel="noopener"
+              data-magnetic="0.3" data-cursor-type="link">Open promo in a new tab</a>
+          </div>
+          <div class="promo-frame">
+            <iframe src="Bloopix%20Promo%201x1.html" title="Bloopix Studio Promo" loading="lazy"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT (dark) ============ -->
+    <section id="about" class="section dark-bg about-block">
+      <div class="shell">
+        <span class="eyebrow label" data-aos="fade-up">About</span>
+        <div class="about-grid">
+          <div>
+            <p class="about-lead" data-aos="fade-up">
+              I'm Mohamed Uvaish — an AI &amp; Data Science student who likes turning
+              <em>messy problems</em> into clean, working software.
+            </p>
+            <div class="about-sign" data-aos="fade-up" aria-hidden="true">
+              <span class="mark">Mohamed Uvaish</span>
+              <span class="about-sign-line"></span>
+            </div>
+            <button class="btn btn--ghost open--about-dialog" style="margin-top:30px" data-cursor="open"
+              data-cursor-type="link" data-show="about">
+              Read the full story
+            </button>
+          </div>
+          <div class="about-cols">
+            <div class="about-col" data-aos="fade-up">
+              <h4 class="t-h4">Now</h4>
+              <p class="t-small">Digital Management Volunteer at <strong>MSEC Innovation &amp; Incubation
+                  Foundation</strong> (Mar 2026–present) — running digital comms across 4+ innovation events, supporting
+                200+ student participants, and co-organising the annual Spoken Training Program with a 10+ member team.
+              </p>
+            </div>
+            <div class="about-col" data-aos="fade-up" data-aos-delay="80">
+              <h4 class="t-h4">Education</h4>
+              <ul class="t-small">
+                <li>B.Tech, AI &amp; Data Science — MSEC, Kilakarai (2024–28) · GPA 7.8/10</li>
+                <li>Higher Secondary — Sri Kanna Matric (2022–24)</li>
+                <li>SSLC — St. Mary's Matric (2021–22)</li>
+              </ul>
+            </div>
+            <div class="about-col" data-aos="fade-up">
+              <h4 class="t-h4">Toolbox</h4>
+              <div class="about-skills" data-anim="stagger">
+                <span>Python</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SQL</span>
+                <span>Git</span><span>GitHub Pages</span><span>VS Code</span><span>Excel</span>
+                <span>AI Agents</span><span>LLM APIs</span><span>REST APIs</span><span>Data
+                  Analytics</span><span>NLP</span><span>Prompt Engineering</span>
+              </div>
+            </div>
+            <div class="about-col" data-aos="fade-up" data-aos-delay="80">
+              <h4 class="t-h4">Certifications</h4>
+              <ul class="t-small">
+                <li>Git Version Control</li>
+                <li>AI Agents Fundamentals</li>
+                <li>Python Programming</li>
+                <li>Digital Management</li>
+                <li>Web Technologies (HTML/CSS/JS)</li>
+                <li>Microsoft Excel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT (testimonials block → real, quantified highlights) ============ -->
+    <section id="impact" class="section">
+      <div class="shell">
+        <div class="projects-head">
+          <div>
+            <span class="eyebrow label" data-aos="fade-up">By the numbers</span>
+            <h2 class="t-h2 h-mask"><span class="h-inner">Real impact, measured.</span></h2>
+          </div>
+        </div>
+        <div class="slider-container" data-aos="fade-up">
+          <div class="impact-slider">
+            <div class="impact-slide">
+              <div class="impact-card">
+                <div class="impact-num">+40<b>%</b></div>
+                <div>
+                  <div class="impact-label">Event online reach</div>
+                  <p class="impact-context t-small">Lift across 4+ innovation events as MSEC-IIF's digital lead.</p>
+                </div>
+              </div>
+            </div>
+            <div class="impact-slide">
+              <div class="impact-card">
+                <div class="impact-num">200<b>+</b></div>
+                <div>
+                  <div class="impact-label">Student participants supported</div>
+                  <p class="impact-context t-small">Across startup showcases &amp; entrepreneurship drives.</p>
+                </div>
+              </div>
+            </div>
+            <div class="impact-slide">
+              <div class="impact-card">
+                <div class="impact-num">50<b>+</b></div>
+                <div>
+                  <div class="impact-label">Attendees trained</div>
+                  <p class="impact-context t-small">Co-organised the annual Spoken Training Program.</p>
+                </div>
+              </div>
+            </div>
+            <div class="impact-slide">
+              <div class="impact-card">
+                <div class="impact-num">500<b>+</b></div>
+                <div>
+                  <div class="impact-label">Impressions per campaign</div>
+                  <p class="impact-context t-small">Generated as Digital Management Lead.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-nav">
+            <button class="arrow-btn prev-btn" aria-label="Previous" data-cursor-type="drag"><svg viewBox="0 0 18 14"
+                fill="none">
+                <path d="M17 7H2M7 1 1 7l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></button>
+            <button class="arrow-btn next-btn" aria-label="Next" data-cursor-type="drag"><svg viewBox="0 0 18 14"
+                fill="none">
+                <path d="M1 7h15M11 1l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section section--tight">
+      <div class="shell contact-redirect">
+        <p class="pre label" data-aos="fade-up">Open to internships in AI/ML, data &amp; web — 2026</p>
+        <h2 class="contact-big h-mask"><span class="h-inner">Let's build<br><span
+              class="grad-accent">something</span><span class="pink">.</span></span></h2>
+        <div class="contact-channels" data-aos="fade-up">
+          <a href="mailto:mohameduvaish132@gmail.com" data-magnetic="0.25" data-cursor-type="link"><span
+              class="label">Email</span> mohameduvaish132@gmail.com</a>
+          <a href="tel:+918015813154" data-magnetic="0.25" data-cursor-type="link"><span class="label">Phone</span> +91
+            80158 13154</a>
+          <a href="https://www.linkedin.com/in/mohamed-uvaish-a4b859325/" target="_blank" rel="noopener"
+            data-magnetic="0.25" data-cursor-type="link"><span class="label">LinkedIn</span> /mohamed-uvaish</a>
+          <span><span class="label">Based in</span> Tamil Nadu, India</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div>
+          <div class="brand">uvaish<b style="color:var(--pink)">.</b></div>
+          <p class="t-small" style="max-width:30ch;color:rgba(242,242,242,.6);margin-top:14px">
+            B.Tech AI &amp; Data Science · building AI agents, web &amp; data tools.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h5 class="label--xs label">Menu</h5>
+            <a href="#work" data-cursor-type="link">Work</a>
+            <a href="#about" data-cursor-type="link">About</a>
+            <a href="#impact" data-cursor-type="link">Impact</a>
+            <a href="#contact" data-cursor-type="link">Contact</a>
+          </div>
+          <div>
+            <h5 class="label--xs label">Elsewhere</h5>
+            <a href="https://www.linkedin.com/in/mohamed-uvaish-a4b859325/" target="_blank" rel="noopener"
+              data-cursor-type="link">LinkedIn</a>
+            <a href="mailto:mohameduvaish132@gmail.com" data-cursor-type="link">Email</a>
+            <a href="#" data-cursor-type="link" title="Add your GitHub URL">GitHub (add link)</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span class="t-small">© 2026 Mohamed Uvaish V</span>
+        <span class="t-small">Rebuilt in the spirit of squareme.si — Metropolis · Vivus · AOS · Slick</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCROLL-TO-TOP FAB ============ -->
+  <button id="to-top" aria-label="Back to top" data-magnetic="0.35" data-cursor-type="link">
+    <span class="ring" aria-hidden="true"></span>
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 16V3M3 9l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- ============ ABOUT DIALOG (dual synced sliders) ============ -->
+  <div class="scroll-dialog about-us-dialog closed" role="dialog" aria-modal="true" aria-label="About Mohamed Uvaish">
+    <div class="overlay"></div>
+    <div class="scroll-dialog-inner" data-lenis-prevent>
+      <button class="dialog-close close--about-dialog" aria-label="Close" data-cursor-type="link">✕</button>
+      <span class="eyebrow label">The full story</span>
+      <div class="slider-container" style="margin-top:18px">
+        <div class="au-left-slider">
+          <div>
+            <div class="t-h3">Education</div>
+            <p class="t-small" style="color:var(--ink-50)">2021 → 2028</p>
+          </div>
+          <div>
+            <div class="t-h3">Experience</div>
+            <p class="t-small" style="color:var(--ink-50)">2025 → now</p>
+          </div>
+          <div>
+            <div class="t-h3">What's next</div>
+            <p class="t-small" style="color:var(--ink-50)">2026</p>
+          </div>
+        </div>
+        <div class="au-right-slider" style="margin-top:22px">
+          <div>
+            <ul class="au-timeline">
+              <li><span class="yr">2024–28</span><span class="t-small">B.Tech, AI &amp; Data Science — Mohamed Sathak
+                  Engineering College, Kilakarai. GPA 7.8/10.</span></li>
+              <li><span class="yr">2022–24</span><span class="t-small">Higher Secondary — Sri Kanna Matric, Mudukulathur
+                  (Class XI 410 · Class XII 420).</span></li>
+              <li><span class="yr">2021–22</span><span class="t-small">SSLC — St. Mary's Matric, Kariyapatti
+                  (378).</span></li>
+            </ul>
+          </div>
+          <div>
+            <ul class="au-timeline">
+              <li><span class="yr">Mar 2026</span><span class="t-small">Digital Management Volunteer, MSEC-IIF — +40%
+                  reach, 200+ participants, 50+ trained, 10+ member team.</span></li>
+              <li><span class="yr">May 2025</span><span class="t-small">Built the Student Academic Data Dashboard
+                  (Python · Excel).</span></li>
+              <li><span class="yr">Mar 2025</span><span class="t-small">Shipped a responsive portfolio site to GitHub
+                  Pages.</span></li>
+              <li><span class="yr">Jan 2025</span><span class="t-small">Built an autonomous AI agent for multi-step task
+                  automation.</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="t-lead">Targeting internship-level proficiency in Python, data analytics and AI systems by 2026 —
+              through structured learning and hands-on project work.</p>
+          </div>
+        </div>
+        <div class="slider-nav">
+          <button class="arrow-btn au-prev" aria-label="Previous" data-cursor-type="drag"><svg viewBox="0 0 18 14"
+              fill="none">
+              <path d="M17 7H2M7 1 1 7l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></button>
+          <button class="arrow-btn au-next" aria-label="Next" data-cursor-type="drag"><svg viewBox="0 0 18 14"
+              fill="none">
+              <path d="M1 7h15M11 1l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIDEO DIALOG (mechanism preserved & ready — add a real YouTube/Vimeo id) ============ -->
+  <div class="scroll-dialog video-dialog closed" role="dialog" aria-modal="true" aria-label="Video">
+    <div class="overlay"></div>
+    <div class="scroll-dialog-inner" data-lenis-prevent>
+      <button class="dialog-close close--video-dialog" aria-label="Close" data-cursor-type="link">✕</button>
+      <div class="video-iframe"></div>
+    </div>
+  </div>
+  <!--
+    To use a real showreel: give any button class "open--video-dialog"
+    plus data-video-type="youtube" and data-video-id="YOUR_ID".
+  -->
+
+  <!-- ============ VENDOR JS ============ -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/rellax@1.10.0/rellax.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vivus@latest/dist/vivus.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+
+  <!-- MOTION STACK: GSAP/ScrollTrigger (animation) + Lenis (smooth scroll) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/enhance.js"></script>
+</body>
+
+</html>
